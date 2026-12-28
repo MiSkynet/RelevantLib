@@ -65,6 +65,7 @@ public class Config {
      * Gets a key out of a config
      * @param plugin The plugin instance
      * @return {@link Object} out of config
+     * @see #get(JavaPlugin, String)
      * */
     public static Object get(JavaPlugin plugin, String filePath, String key) {
         // load the file in case it isn't already
@@ -95,7 +96,8 @@ public class Config {
 
     /**
      * Sets a key and value into a filepath (this must be an)
-     * existing fileconfiguration / config
+     * existing fileconfiguration / config. Call {@link #save(String)} to apply the changes
+     * afterwards to save the changes into the file.
      * @param plugin The plugin instance
      * @param filepath Path to the file
      * @param key Key for the setting
@@ -103,7 +105,6 @@ public class Config {
      * */
     public static void set(JavaPlugin plugin, String filepath, String key, Object value) {
         Config.get(plugin, filepath).set(key, value);
-        Config.save(filepath);
     }
 
     /**
