@@ -16,7 +16,7 @@ public class StyleComponent {
      * @param text The text with legacy chat format
      * @return {@link TextComponent}
      * */
-    public net.kyori.adventure.text.TextComponent styleComponent(String text) {
+    public net.kyori.adventure.text.TextComponent text(String text) {
         return LegacyComponentSerializer.legacyAmpersand().deserialize(text);
     }
 
@@ -28,6 +28,4 @@ public class StyleComponent {
     public String coloredString(String string) {
         return LegacyComponentSerializer.legacySection().serialize(Component.text(string));
     }
-
-
 }
