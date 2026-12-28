@@ -1,6 +1,5 @@
 package me.miskynet.styleComponent;
 
-import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 
 import java.awt.*;
@@ -18,14 +17,5 @@ public class StyleComponent {
      * */
     public net.kyori.adventure.text.TextComponent text(String text) {
         return LegacyComponentSerializer.legacyAmpersand().deserialize(text);
-    }
-
-    /**
-     * Creates a string that contains legacy chat formation
-     * @param string The string with legacy chat formation
-     * @return String with legacy format applied
-     * */
-    public String coloredString(String string) {
-        return LegacyComponentSerializer.legacySection().serialize(Component.text(string));
     }
 }
