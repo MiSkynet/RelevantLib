@@ -6,6 +6,10 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
+/**
+ * The {@link org.bukkit.persistence.PersistentDataContainer} can store a list of tags with values inside
+ * an {@link Entity} or an {@link ItemStack}
+ * */
 public class PersistentDataContainer {
 
     /**
