@@ -20,9 +20,8 @@ public abstract class Menu implements InventoryHolder {
     private Inventory inventory;
 
     /**
-     * Creates a new {@link Menu}
-     * @param title The title of the {@link Menu}
-     * @param size  The size of the Inventory (A multiple of 9 and max 54)
+     * @param title the title of the {@link Menu}
+     * @param size  the size of the Inventory (A multiple of 9 and max 54)
      */
     public Menu(Component title, int size) {
         this.inventory = Bukkit.createInventory(this, size, title);
@@ -35,14 +34,14 @@ public abstract class Menu implements InventoryHolder {
 
     /**
      * Builds the menu for a specific player.
-     * @param player The player the menu is being built for
+     * @param player the player the menu is being built for
      */
     public abstract void buildMenu(Player player);
 
     /**
      * Sets an {@link ItemStack} into a specific slot
-     * @param slot Slot where the item should be put
-     * @param itemStack The {@link ItemStack} that should be put into the slot
+     * @param slot slot where the item should be put
+     * @param itemStack the {@link ItemStack} that should be put into the slot
      */
     public Menu setItem(int slot, ItemStack itemStack) {
         this.inventory.setItem(slot, itemStack);
@@ -51,8 +50,8 @@ public abstract class Menu implements InventoryHolder {
 
     /**
      * Sets an {@link Item} into a specific slot
-     * @param slot Slot where the item should be put
-     * @param item The {@link Item} that should be put into the slot
+     * @param slot slot where the item should be put
+     * @param item the {@link Item} that should be put into the slot
      */
     public Menu setItem(int slot, Item item) {
         this.inventory.setItem(slot, item.toItemStack());
@@ -61,7 +60,7 @@ public abstract class Menu implements InventoryHolder {
 
     /**
      * Adds an {@link ItemStack} into a {@link Menu}
-     * @param itemStack The {@link ItemStack} that should be added to the {@link Menu}
+     * @param itemStack the {@link ItemStack} that should be added to the {@link Menu}
      * @see #addItem(Item)
      */
     public Menu addItem(ItemStack itemStack) {
@@ -71,7 +70,7 @@ public abstract class Menu implements InventoryHolder {
 
     /**
      * Adds an {@link Item} to the {@link Menu}
-     * @param item The {@link Item} that should be added to the {@link Menu}
+     * @param item the {@link Item} that should be added to the {@link Menu}
      * @see #addItem(ItemStack)
      */
     public Menu addItem(Item item) {
@@ -81,8 +80,8 @@ public abstract class Menu implements InventoryHolder {
 
     /**
      * Gets an {@link ItemStack} out of a menu {@link Menu}
-     * @param slot The slot the {@link ItemStack} should be got from
-     *
+     * @param slot the slot the {@link ItemStack} should be got from
+     * @return {@link ItemStack} of the given slot
      */
     public ItemStack getItem(int slot) {
         return this.inventory.getItem(slot);
@@ -90,7 +89,7 @@ public abstract class Menu implements InventoryHolder {
 
     /**
      * Gets the inventory of the {@link Menu}
-     * @return Inventory of the shop
+     * @return inventory of the shop
      */
     @Override
     public @NotNull Inventory getInventory() {
@@ -99,7 +98,7 @@ public abstract class Menu implements InventoryHolder {
 
     /**
      * Opens the {@link Menu} for a player
-     * @param player The player that the menu should be opened for
+     * @param player the player that the menu should be opened for
      */
     public void openForPlayer(Player player) {
         player.openInventory(this.inventory);

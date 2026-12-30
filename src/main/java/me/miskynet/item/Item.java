@@ -38,7 +38,7 @@ public class Item {
 
     /**
      * Set the material for the item
-     * @param material The new material
+     * @param material the new material
      * @return {@link Item}
      * */
     public Item setMaterial(Material material) {
@@ -65,7 +65,7 @@ public class Item {
 
     /**
      * Get the current display name of the item
-     * @return Display name as {@link Component}, null when non is set
+     * @return display name as {@link Component}, null when non is set
      * */
     public Component getDisplayName() {
         return this.displayName;
@@ -82,7 +82,7 @@ public class Item {
 
     /**
      * Get the lore of the item
-     * @return Lore as {@link List<>}, null when non is set
+     * @return lore as {@link List<>}, null when non is set
      * */
     public List<Component> getLore() {
         return lore;
@@ -100,7 +100,7 @@ public class Item {
 
     /**
      * Get the amount of the item
-     * @return Amount as int
+     * @return amount as int
      * */
     public int getAmount() {
         return this.amount;
@@ -119,7 +119,7 @@ public class Item {
     /**
      * Set the item meta of the item.
      * @param itemMeta additional item meta
-     * @param hard If set to true will override
+     * @param hard if set to true will override
      * values set before (e.g. set with {@link #setDisplayName(Component)}, {@link #setLore(List)}, {@link #setAmount(int)})
      * @return {@link Item}
      * */
@@ -163,5 +163,4 @@ public class Item {
         buildStack.setItemMeta(buildMeta);
         return buildStack;
     }
-
 }

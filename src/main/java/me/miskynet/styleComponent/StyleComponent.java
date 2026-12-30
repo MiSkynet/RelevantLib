@@ -12,8 +12,7 @@ import java.awt.*;
 public class StyleComponent {
 
     /**
-     * Create a new styleComponent
-     * @param text The text with legacy chat format
+     * @param text the text with legacy chat format
      * @return {@link TextComponent}
      * */
     public net.kyori.adventure.text.TextComponent text(String text) {
@@ -21,9 +20,8 @@ public class StyleComponent {
     }
 
     /**
-     * Create a new styleComponent with defined italic boolean value
-     * @param italic Whether the text should be italic or not
-     * @param text The text with legacy chat format
+     * @param italic whether the text should be italic or not
+     * @param text the text with legacy chat format
      * @return {@link TextComponent}
      * */
     public net.kyori.adventure.text.TextComponent text(boolean italic, String text) {

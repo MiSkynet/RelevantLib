@@ -14,10 +14,10 @@ public class PersistentDataContainer {
 
     /**
      * Gets the value of a {@link PersistentDataType} from an {@link Entity} or {@link ItemStack}
-     * @param object The {@link Entity} or {@link ItemStack} that should be checked
-     * @param namespacedKey The {@link NamespacedKey} that should be checked
-     * @param persistentDataType The {@link PersistentDataType} that should be checked
-     * @return The value of the {@link PersistentDataType} or null if not found
+     * @param object the {@link Entity} or {@link ItemStack} that should be checked
+     * @param namespacedKey the {@link NamespacedKey} that should be checked
+     * @param persistentDataType the {@link PersistentDataType} that should be checked
+     * @return the value of the {@link PersistentDataType} or null if not found
      * */
     public static Object get(Object object, NamespacedKey namespacedKey, PersistentDataType persistentDataType) {
         if (object instanceof Entity entity) {
@@ -31,10 +31,10 @@ public class PersistentDataContainer {
 
     /**
      * Sets a value of a {@link PersistentDataType} to an {@link Entity} or {@link ItemStack}
-     * @param object The {@link Entity} or {@link ItemStack} that should be modified
-     * @param namespacedKey The {@link NamespacedKey}
-     * @param persistentDataType The {@link PersistentDataType}
-     * @param value The value to set
+     * @param object the {@link Entity} or {@link ItemStack} that should be modified
+     * @param namespacedKey the {@link NamespacedKey}
+     * @param persistentDataType the {@link PersistentDataType}
+     * @param value the value to set
      * */
     public static void set(Object object, NamespacedKey namespacedKey, PersistentDataType persistentDataType, Object value) {
         if (object instanceof Entity entity) {

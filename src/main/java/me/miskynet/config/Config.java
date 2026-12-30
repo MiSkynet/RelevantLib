@@ -21,8 +21,8 @@ public class Config {
 
     /**
      * Set up a new file
-     * @param plugin The plugin instance
-     * @param filePath Path where the file should be created
+     * @param plugin the plugin instance
+     * @param filePath path where the file should be created
      * */
     public static void setup(JavaPlugin plugin, String filePath) {
 
@@ -42,9 +42,9 @@ public class Config {
 
     /**
      * Gets an instance of a file
-     * @param plugin The plugin instance
-     * @param filePath Path to the file
-     * @return Instance of a config
+     * @param plugin the plugin instance
+     * @param filePath path to the file
+     * @return instance of a config
      * */
     public static FileConfiguration get(JavaPlugin plugin, String filePath) {
         if (configs.containsKey(filePath)) {
@@ -63,7 +63,7 @@ public class Config {
 
     /**
      * Gets a key out of a config
-     * @param plugin The plugin instance
+     * @param plugin the plugin instance
      * @return {@link Object} out of config
      * @see #get(JavaPlugin, String)
      * */
@@ -84,7 +84,7 @@ public class Config {
 
     /**
      * Saves content into a file
-     * @param filePath
+     * @param filePath path that should be saved
      * */
     public static void save(String filePath) {
         try {
@@ -95,13 +95,12 @@ public class Config {
     }
 
     /**
-     * Sets a key and value into a filepath (this must be an)
-     * existing fileconfiguration / config. Call {@link #save(String)} to apply the changes
-     * afterwards to save the changes into the file.
-     * @param plugin The plugin instance
-     * @param filepath Path to the file
-     * @param key Key for the setting
-     * @param value Value for the setting
+     * Sets a key and value into a filepath. Call {@link #save(String)} to apply
+     * the changes afterward to save the changes into the file.
+     * @param plugin the plugin instance
+     * @param filepath path to the file
+     * @param key key for the setting
+     * @param value value for the setting
      * */
     public static void set(JavaPlugin plugin, String filepath, String key, Object value) {
         Config.get(plugin, filepath).set(key, value);
@@ -109,8 +108,8 @@ public class Config {
 
     /**
      * Reloads a file
-     * @param plugin The plugin instance
-     * @param filePath Path to the file that should be reloaded
+     * @param plugin the plugin instance
+     * @param filePath path to the file that should be reloaded
      * */
     public static void reload(JavaPlugin plugin, String filePath) {
         File file = new File(plugin.getDataFolder(), filePath);
@@ -134,10 +133,10 @@ public class Config {
     }
 
     /**
-     * Checks if the settings file of a player exists
-     * @param plugin The plugin instance
-     * @param filepath Path to the file that should be checked
-     * @return True if the file exists, false if not
+     * Checks if a file exists
+     * @param plugin the plugin instance
+     * @param filepath path to the file that should be checked
+     * @return true if the file exists, false if not
      * */
     public static boolean checkForExistence(JavaPlugin plugin, String filepath) {
         File file = new File(plugin.getDataFolder(), filepath);
