@@ -12,7 +12,7 @@ public class Command {
      * @param label the label of the command in-game
      * @param basicCommand instance of the command class
      * */
-    public void registerCommand(Plugin plugin, String label, BasicCommand basicCommand) {
+    public static void register(Plugin plugin, String label, BasicCommand basicCommand) {
         plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS.newHandler(event -> {
             var registrar = event.registrar();
             registrar.register(label, basicCommand);
