@@ -15,7 +15,7 @@ import java.awt.*;
  * An {@link Menu} is an {@link Inventory}. The {@link Menu} Class
  * can help create an {@link Inventory} more easy.
  * */
-public abstract class Menu implements InventoryHolder {
+public class Menu implements InventoryHolder {
 
     private Inventory inventory;
 
@@ -28,15 +28,17 @@ public abstract class Menu implements InventoryHolder {
     }
 
     /**
-     * Builds the menu. Building includes adding all necessary items, nav-bars etc.
+     * Builds the menu. Requires custom implementation!
      */
-    public abstract void buildMenu();
+    public void buildMenu() {};
 
     /**
-     * Builds the menu for a specific player.
+     * Builds the menu for a specific player. Requires custom implementation!
      * @param player the player the menu is being built for
      */
-    public abstract void buildMenu(Player player);
+    public void buildMenu(Player player) {
+        buildMenu();
+    };
 
     /**
      * Sets an {@link ItemStack} into a specific slot
