@@ -1,9 +1,15 @@
 # RelevantLib
 RelevantLib is a simple library for minecraft plugins, with the main focus to make some parts of
-it easier, of course especially the ones I think are annoying.
+it easier, of course especially the ones I think are annoying. In case you run into any errors or unexpected behaviour, feel free
+to open up [a new Issue](https://github.com/MiSkynet/RelevantLib/issues) and I'll try to fix it asap.
 
 ## Usage
-As of right now, there is no [official release]("https://github.com/MiSkynet/RelevantLib/releases"), therefore it's not recommended to get it through JitPack. Once the first official version is released, this part of the readme will update and therefore will have instructions how to implement it in your plugin.
+
+### Installation
+_The installation guide will be added once the release is published!_
+### Code usage
+
+To get a detailed description how to use all methods, make sure to check the [Wiki](https://github.com/MiSkynet/RelevantLib/wiki).
 
 ## License
 
