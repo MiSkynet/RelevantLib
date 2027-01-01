@@ -47,19 +47,6 @@ public class Menu implements InventoryHolder {
     }
 
     /**
-     * Builds the menu. Requires custom implementation!
-     */
-    public void buildMenu() {};
-
-    /**
-     * Builds the menu for a specific player. Requires custom implementation!
-     * @param player the player the menu is being built for
-     */
-    public void buildMenu(Player player) {
-        buildMenu();
-    }
-
-    /**
      * Sets an {@link ItemStack} into a specific slot
      * @param slot slot where the item should be put
      * @param itemStack the {@link ItemStack} that should be put into the slot
