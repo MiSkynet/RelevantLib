@@ -6,7 +6,35 @@ to open up [a new Issue](https://github.com/MiSkynet/RelevantLib/issues) and I'l
 ## Usage
 
 ### Installation
-_The installation guide will be added once the release is published!_
+**Gradle**
+```Gradle
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+dependencies {
+    implementation 'com.github.MiSkynet:RelevantLib:Tag'
+}
+```
+**Maven**
+```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
+<dependency>
+    <groupId>com.github.MiSkynet</groupId>
+    <artifactId>RelevantLib</artifactId>
+    <version>Tag</version>
+</dependency>
+```
 ### Code usage
 
 To get a detailed description how to use all methods, make sure to check the [Wiki](https://github.com/MiSkynet/RelevantLib/wiki).
