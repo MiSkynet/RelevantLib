@@ -10,6 +10,8 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;
+import java.util.HashMap;
+import java.util.function.Consumer;
 
 /**
  * An {@link Menu} is an {@link Inventory}. The {@link Menu} Class
@@ -17,14 +19,31 @@ import java.awt.*;
  * */
 public class Menu implements InventoryHolder {
 
-    private Inventory inventory;
+    private final Inventory inventory;
+
+    // concept by smcode on youtube:
+    // https://www.youtube.com/watch?v=Hv6FVfob_NQ
+    private final HashMap<Integer, Consumer<Player>> actionsMap = new HashMap<>();
 
     /**
      * @param title the title of the {@link Menu}
-     * @param size  the size of the Inventory (A multiple of 9 and max 54)
+     * @param size  the size of the inventory (A multiple of 9 and max 54)
      */
     public Menu(Component title, int size) {
         this.inventory = Bukkit.createInventory(this, size, title);
+    }
+
+    /**
+     * Called by the {@link MenuClickListener} when a slot in the menu is clicked
+     * @param player the player that clicked in the menu
+     * @param slot the slot the {@code player} clicked on
+     * */
+    // concept by smcode on youtube:
+    // https://www.youtube.com/watch?v=Hv6FVfob_NQ
+    public void onClick(Player player, int slot) {
+        if (this.actionsMap.get(slot) != null) {
+            actionsMap.get(slot).accept(player);
+        }
     }
 
     /**
@@ -38,7 +57,7 @@ public class Menu implements InventoryHolder {
      */
     public void buildMenu(Player player) {
         buildMenu();
-    };
+    }
 
     /**
      * Sets an {@link ItemStack} into a specific slot
@@ -46,7 +65,7 @@ public class Menu implements InventoryHolder {
      * @param itemStack the {@link ItemStack} that should be put into the slot
      */
     public Menu setItem(int slot, ItemStack itemStack) {
-        this.inventory.setItem(slot, itemStack);
+        setItem(slot, itemStack, player -> {});
         return this;
     }
 
@@ -56,6 +75,32 @@ public class Menu implements InventoryHolder {
      * @param item the {@link Item} that should be put into the slot
      */
     public Menu setItem(int slot, Item item) {
+        setItem(slot, item, player -> {});
+        return this;
+    }
+
+    /**
+     * Sets an {@link ItemStack} into a specific slot
+     * @param slot slot where the item should be put
+     * @param itemStack the {@link ItemStack} that should be put into the slot
+     */
+    // concept by smcode on youtube:
+    // https://www.youtube.com/watch?v=Hv6FVfob_NQ
+    public Menu setItem(int slot, ItemStack itemStack, Consumer<Player> action) {
+        this.actionsMap.put(slot, action);
+        this.inventory.setItem(slot, itemStack);
+        return this;
+    }
+
+    /**
+     * Sets an {@link Item} into a specific slot
+     * @param slot slot where the item should be put
+     * @param item the {@link Item} that should be put into the slot
+     */
+    // concept by smcode on youtube:
+    // https://www.youtube.com/watch?v=Hv6FVfob_NQ
+    public Menu setItem(int slot, Item item, Consumer<Player> action) {
+        this.actionsMap.put(slot, action);
         this.inventory.setItem(slot, item.toItemStack());
         return this;
     }
