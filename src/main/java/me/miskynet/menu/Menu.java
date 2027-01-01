@@ -50,6 +50,7 @@ public class Menu implements InventoryHolder {
      * Sets an {@link ItemStack} into a specific slot
      * @param slot slot where the item should be put
      * @param itemStack the {@link ItemStack} that should be put into the slot
+     * @apiNote Make sure to register {@link MenuClickListener} in your plugin's {@code onEnable()}.
      */
     public Menu setItem(int slot, ItemStack itemStack) {
         setItem(slot, itemStack, player -> {});
@@ -60,6 +61,7 @@ public class Menu implements InventoryHolder {
      * Sets an {@link Item} into a specific slot
      * @param slot slot where the item should be put
      * @param item the {@link Item} that should be put into the slot
+     * @apiNote Make sure to register {@link MenuClickListener} in your plugin's {@code onEnable()}.
      */
     public Menu setItem(int slot, Item item) {
         setItem(slot, item, player -> {});
@@ -70,6 +72,8 @@ public class Menu implements InventoryHolder {
      * Sets an {@link ItemStack} into a specific slot
      * @param slot slot where the item should be put
      * @param itemStack the {@link ItemStack} that should be put into the slot
+     * @param action the action that is performed when the item is clicked
+     * @apiNote Make sure to register {@link MenuClickListener} in your plugin's {@code onEnable()}.
      */
     // concept by smcode on youtube:
     // https://www.youtube.com/watch?v=Hv6FVfob_NQ
@@ -83,6 +87,8 @@ public class Menu implements InventoryHolder {
      * Sets an {@link Item} into a specific slot
      * @param slot slot where the item should be put
      * @param item the {@link Item} that should be put into the slot
+     * @param action the action that is performed when the item is clicked
+     * @apiNote Make sure to register {@link MenuClickListener} in your plugin's {@code onEnable()}.
      */
     // concept by smcode on youtube:
     // https://www.youtube.com/watch?v=Hv6FVfob_NQ
@@ -123,7 +129,7 @@ public class Menu implements InventoryHolder {
 
     /**
      * Gets the inventory of the {@link Menu}
-     * @return inventory of the shop
+     * @return inventory of the menu
      */
     @Override
     public @NotNull Inventory getInventory() {
