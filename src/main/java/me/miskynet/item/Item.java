@@ -148,19 +148,21 @@ public class Item {
             // a nullPointException
             buildMeta = this.itemMeta != null ? this.itemMeta.clone() : buildStack.getItemMeta();
 
-            // check if a display name is set
-            if (this.displayName != null) {
-                buildMeta.displayName(this.displayName);
-            }
+            if (buildMeta != null) {
+                // check if a display name is set
+                if (this.displayName != null) {
+                    buildMeta.displayName(this.displayName);
+                }
 
-            // check if a lore is set
-            if (this.lore != null) {
-                buildMeta.lore(this.lore);
-            }
+                // check if a lore is set
+                if (this.lore != null) {
+                    buildMeta.lore(this.lore);
+                }
 
-            // check if the amount is greater than 0
-            if (this.amount > 0) {
-                buildStack.setAmount(this.amount);
+                // check if the amount is greater than 0
+                if (this.amount > 0) {
+                    buildStack.setAmount(this.amount);
+                }
             }
         }
 
