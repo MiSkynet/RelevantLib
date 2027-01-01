@@ -136,13 +136,17 @@ public class Item {
     public ItemStack toItemStack() {
 
         ItemStack buildStack = new ItemStack(this.material);
-        ItemMeta buildMeta = buildStack.getItemMeta();
+        ItemMeta buildMeta;
 
         // if the item meta should be set hard
         // (hard means to replace every value set before
         if (this.setItemMetaHard) {
             buildMeta = this.itemMeta;
         } else {
+
+            // small fix created by AI to ensure the case that the itemMeta is null doesn't create
+            // a nullPointException
+            buildMeta = this.itemMeta != null ? this.itemMeta.clone() : buildStack.getItemMeta();
 
             // check if a display name is set
             if (this.displayName != null) {
@@ -151,7 +155,7 @@ public class Item {
 
             // check if a lore is set
             if (this.lore != null) {
-                buildStack.lore(this.lore);
+                buildMeta.lore(this.lore);
             }
 
             // check if the amount is greater than 0
